@@ -30,16 +30,23 @@ public final class Day01 {
         .toArray();
   }
 
+  private static int[] getThreeLeastPresentItems(HashMap<Integer, Integer> map) {
+    return map.entrySet().stream()
+        .sorted(HashMap.Entry.<Integer, Integer>comparingByValue())
+        .limit(3)
+        .mapToInt(HashMap.Entry::getKey)
+        .toArray();
+  }
+
   public static int part1(List<String> input) {
-    System.out.println("input length is : " + input.size());
     HashMap<Integer, Integer> mappedInput = getMappedInput(input);
-    System.out.println(mappedInput);
     int[] results = getThreeMostPresentItems(mappedInput);
     return results[0] * results[1] * results[2];
   }
 
   public static int part2(List<String> input) {
-    // FIXME
-    return 0;
+    HashMap<Integer, Integer> mappedInput = getMappedInput(input);
+    int[] results = getThreeLeastPresentItems(mappedInput);
+    return results[0] * results[1] * results[2];
   }
 }
